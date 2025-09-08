@@ -105,3 +105,15 @@ Your MediSum system is now a **complete medical AI platform** with:
 - 🎨 Professional medical UI
 
 **Start exploring and enjoy your medical AI system!** 🚀
+
+## 🌍 Deploying
+
+1. Create `.env` in project root with:
+```
+VITE_API_BASE_URL=https://your-backend.example.com
+```
+2. Build frontend:
+```
+npm run build
+```
+3. Deploy `dist/` to Vercel, Netlify, or GitHub Pages.

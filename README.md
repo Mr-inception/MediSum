@@ -43,6 +43,39 @@ A React-based medical summarization platform with AI integration for generating 
    - Frontend: http://localhost:3000 (or 8080)
    - Backend: http://localhost:8000
 
+## Deployment
+
+### Frontend (Vite + React)
+
+1) Set API base URL
+
+Create a `.env` file in the project root:
+
+```
+VITE_API_BASE_URL=https://your-backend.example.com
+```
+
+2) Build
+
+```
+npm run build
+```
+
+The static site is generated in `dist/`.
+
+3) Host options
+
+- Vercel: Import repo → Framework: Vite → Build: `npm run build` → Output: `dist`
+- Netlify: New site from Git → Build: `npm run build` → Publish dir: `dist`
+- GitHub Pages: `npm run build` → push `dist/` via Pages or use an action.
+
+### Backend (Flask example)
+
+- Local dev: `python backend_example.py`
+- Production: use a proper server (e.g., Gunicorn + reverse proxy) or deploy to Render/Fly.io/Runpod/Spaces.
+
+Expose the API over HTTPS and set `VITE_API_BASE_URL` accordingly.
+
 ## How to Use
 
 ### PDF Document Processing

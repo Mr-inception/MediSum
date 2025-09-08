@@ -17,8 +17,11 @@ interface SummaryResponse {
 class LLMClient {
   private baseUrl: string;
 
-  constructor(baseUrl: string = 'http://localhost:8000') {
-    this.baseUrl = baseUrl;
+  constructor(baseUrl?: string) {
+    const envUrl = (typeof import.meta !== 'undefined' && (import.meta as any).env && (import.meta as any).env.VITE_API_BASE_URL)
+      ? (import.meta as any).env.VITE_API_BASE_URL
+      : undefined;
+    this.baseUrl = baseUrl || envUrl || 'http://localhost:8000';
   }
 
   async generateSummary(request: SummaryRequest): Promise<SummaryResponse> {
